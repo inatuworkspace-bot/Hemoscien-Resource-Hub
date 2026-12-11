@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cytosorb",
+    "name": "CytoSorb",
+    "description": "血液吸附器",
+    "brandColor": "#313A87",
+    "logo": "assets/logos/cytosorb-logo.png",
+    "image": "assets/images/cytosorb.png",
+    "status": "active",
+    "sortOrder": 1
+  },
+  {
+    "id": "hf440",
+    "name": "Infomed HF440",
+    "description": "全方位血液淨化綜合平台",
+    "brandColor": "#009AA6",
+    "logo": "assets/logos/infomed-logo.svg",
+    "image": "assets/images/hf440.png",
+    "status": "active",
+    "sortOrder": 2
+  },
+  {
+    "id": "dimi",
+    "name": "Infomed DIMI",
+    "description": "多功能居家透析儀",
+    "brandColor": "#009AA6",
+    "logo": "assets/logos/infomed-logo.svg",
+    "image": "assets/images/dimi.png",
+    "status": "active",
+    "sortOrder": 3
+  }
+]

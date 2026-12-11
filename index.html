@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEMOSCIEN Product Resource Hub｜英禾美生醫產品資源中心</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo-link" aria-label="返回首頁">
+        <img
+          id="header-company-logo"
+          src="./assets/logos/hemoscien-icon.png"
+          alt="英禾美生醫 Logo"
+          class="company-logo-img"
+        />
+        <div class="site-title-group">
+          <img src="./assets/logos/hemoscien-wordmark.png" alt="HEMOSCIEN" class="site-wordmark-img" />
+          <span class="site-title-zh">英禾美生醫產品資源中心</span>
+        </div>
+      </a>
+
+      <!-- 桌面版導覽 -->
+      <nav class="desktop-nav" aria-label="主導覽列">
+        <a href="#home" class="nav-link" data-nav="home">首頁</a>
+        <a href="#home-updates" class="nav-link" data-nav="updates">最新發布</a>
+        <a href="#home-featured" class="nav-link" data-nav="featured">常用資源</a>
+        <a href="#home-products" class="nav-link" data-nav="products">產品入口</a>
+        <a href="#resources" class="nav-link" data-nav="resources">資源中心</a>
+        <a href="#private" class="nav-link nav-link-private" data-nav="private">
+          內部資源 <span id="nav-lock-badge" class="lock-dot" aria-hidden="true">🔒</span>
+        </a>
+        <button type="button" id="header-fav-btn" class="fav-nav-btn" aria-label="檢視我的收藏">
+          ★ 收藏 (<span id="fav-count">0</span>)
+        </button>
+      </nav>
+
+      <!-- 手機版漢堡按鈕 -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="mobile-menu-btn"
+        aria-label="開啟選單"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 手機版側邊抽屜導覽 -->
+  <div id="mobile-drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">導覽選單</span>
+      <button type="button" id="mobile-menu-close" class="drawer-close-btn" aria-label="關閉選單">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#home" class="drawer-link" data-nav="home">首頁</a>
+      <a href="#home-updates" class="drawer-link" data-nav="updates">最新發布</a>
+      <a href="#home-featured" class="drawer-link" data-nav="featured">常用資源</a>
+      <div class="drawer-group-label">產品入口</div>
+      <a href="#brand/cytosorb" class="drawer-link drawer-sub-link">CytoSorb</a>
+      <a href="#brand/hf440" class="drawer-link drawer-sub-link">Infomed HF440</a>
+      <a href="#brand/dimi" class="drawer-link drawer-sub-link">Infomed DIMI</a>
+      <a href="#resources" class="drawer-link" data-nav="resources">全站資源中心</a>
+      <a href="#private" class="drawer-link" data-nav="private">內部資源專區</a>
+      <button type="button" id="drawer-fav-btn" class="drawer-fav-action">
+        ★ 我的收藏 (<span id="drawer-fav-count">0</span>)
+      </button>
+    </nav>
+  </aside>
+
+  <!-- 主要內容區 -->
+  <main class="main-content">
+    <!-- ==================== 視圖 1：混合式首頁 ==================== -->
+    <div id="view-home" class="view-section">
+      <!-- Hero 主視覺與全站搜尋 -->
+      <section class="hero-section">
+        <div class="container hero-container">
+          <h1 class="hero-title-en">HEMOSCIEN Product Resource Hub</h1>
+          <p class="hero-title-zh">英禾美生醫產品資源中心</p>
+
+          <div class="search-box-wrapper">
+            <label for="global-search-input" class="sr-only">搜尋產品或資源</label>
+            <input
+              type="search"
+              id="global-search-input"
+              class="search-input"
+              placeholder="輸入資源名稱、產品品牌、分類或關鍵字搜尋..."
+              autocomplete="off"
+            />
+            <button type="button" id="global-search-clear" class="search-clear-btn" hidden>清除</button>
+          </div>
+
+          <!-- 即時搜尋結果區 -->
+          <div id="hero-search-results" class="hero-search-results" hidden>
+            <div class="search-results-header">
+              <span id="hero-search-count">搜尋結果</span>
+            </div>
+            <div id="hero-search-grid" class="resource-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 首頁區塊 1：最新發布 -->
+      <section id="home-updates" class="home-block">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">最新發布 <span class="section-subtitle-en">LATEST UPDATES</span></h2>
+          </div>
+          <div id="home-latest-updates" class="updates-container"></div>
+        </div>
+      </section>
+
+      <!-- 首頁區塊 2：常用資源 -->
+      <section id="home-featured" class="home-block section-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">常用資源</h2>
+          </div>
+          <div id="home-featured-resources" class="resource-grid"></div>
+        </div>
+      </section>
+
+      <!-- 首頁區塊 3：產品入口（單排三欄平行排列） -->
+      <section id="home-products" class="home-block">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">產品入口</h2>
+          </div>
+          <div id="home-product-entries" class="brand-row-grid"></div>
+        </div>
+      </section>
+
+      <!-- 首頁區塊 4：資源類型入口 -->
+      <section id="home-categories" class="home-block section-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">資源類型入口</h2>
+          </div>
+          <div id="home-category-entries" class="category-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 視圖 2：產品品牌專屬頁面 ==================== -->
+    <div id="view-brand" class="view-section" hidden>
+      <div class="container page-container">
+        <nav class="breadcrumb" aria-label="麵包屑導覽">
+          <a href="#home">首頁</a>
+          <span>/</span>
+          <a href="#home-products">產品入口</a>
+          <span>/</span>
+          <span id="brand-breadcrumb-name">產品名稱</span>
+        </nav>
+
+        <div id="brand-banner" class="brand-banner"></div>
+
+        <div class="filter-toolbar">
+          <div class="toolbar-search">
+            <input
+              type="search"
+              id="brand-search-input"
+              class="toolbar-input"
+              placeholder="在此產品中搜尋資源..."
+              autocomplete="off"
+            />
+          </div>
+          <div id="brand-category-pills" class="category-pills" role="tablist"></div>
+        </div>
+
+        <div id="brand-resources-grid" class="resource-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 視圖 3：全站資源中心 ==================== -->
+    <div id="view-resources" class="view-section" hidden>
+      <div class="container page-container">
+        <nav class="breadcrumb" aria-label="麵包屑導覽">
+          <a href="#home">首頁</a>
+          <span>/</span>
+          <span>資源中心</span>
+        </nav>
+
+        <div class="page-header-row">
+          <h1 class="page-title">資源中心</h1>
+          <button type="button" id="toggle-fav-only-btn" class="outline-toggle-btn">
+            ★ 只看我的收藏
+          </button>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="toolbar-search-group">
+            <input
+              type="search"
+              id="all-search-input"
+              class="toolbar-input"
+              placeholder="搜尋資源名稱、關鍵字..."
+              autocomplete="off"
+            />
+            <select id="all-product-select" class="toolbar-select" aria-label="依產品篩選">
+              <option value="all">全部產品</option>
+            </select>
+          </div>
+          <div id="all-category-pills" class="category-pills" role="tablist"></div>
+        </div>
+
+        <div id="all-resources-grid" class="resource-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 視圖 4：內部資源專區 ==================== -->
+    <div id="view-private" class="view-section" hidden>
+      <div class="container page-container">
+        <nav class="breadcrumb" aria-label="麵包屑導覽">
+          <a href="#home">首頁</a>
+          <span>/</span>
+          <span>內部資源專區</span>
+        </nav>
+
+        <!-- 未解鎖狀態 -->
+        <div id="private-locked-box" class="private-gate-card">
+          <div class="gate-icon">🔒</div>
+          <h1 class="gate-title">內部資源專區</h1>
+          <p class="gate-desc">請輸入公司內部通行密碼以檢視法規資料庫與業務行政資源。</p>
+          <p class="gate-security-note">
+            提示：此機制為前端介面存取區隔，非伺服器端高強度加密驗證。
+          </p>
+          <form id="private-page-form" class="gate-form">
+            <label for="private-page-password" class="sr-only">輸入通行密碼</label>
+            <input
+              type="password"
+              id="private-page-password"
+              class="gate-input"
+              placeholder="請輸入密碼"
+              required
+            />
+            <div id="private-page-error" class="gate-error" hidden>密碼錯誤，請重新輸入。</div>
+            <div class="gate-actions">
+              <button type="submit" class="btn-primary">登入後查看</button>
+              <a href="#home" class="btn-secondary">返回首頁</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- 已解鎖狀態 -->
+        <div id="private-unlocked-box" hidden>
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-title">內部資源專區</h1>
+              <p class="gate-security-note-inline">
+                已解除前端介面遮罩（僅限公司內部業務夥伴使用）。
+              </p>
+            </div>
+            <button type="button" id="lock-private-btn" class="btn-secondary">重新鎖定</button>
+          </div>
+          <div id="private-resources-grid" class="resource-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 密碼驗證彈出視窗（從首頁或品牌頁點擊內部資源時觸發） -->
+  <div id="auth-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 id="modal-title" class="modal-title">內部資源專區</h2>
+      <p class="modal-desc">此項目為公司內部專用資源，請輸入密碼後繼續。</p>
+      <p class="gate-security-note">
+        提示：此為前端簡易遮罩機制，僅用於區隔公開與內部連結。
+      </p>
+      <form id="auth-modal-form" class="gate-form">
+        <label for="auth-modal-password" class="sr-only">輸入通行密碼</label>
+        <input
+          type="password"
+          id="auth-modal-password"
+          class="gate-input"
+          placeholder="請輸入密碼"
+          required
+        />
+        <div id="auth-modal-error" class="gate-error" hidden>密碼錯誤，請重新輸入。</div>
+        <div class="gate-actions">
+          <button type="submit" class="btn-primary">登入後查看</button>
+          <button type="button" id="auth-modal-cancel" class="btn-secondary">返回首頁</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 精簡頁尾（不重複放置官方導流按鈕） -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-company">英禾美生醫股份有限公司 Hemoscien Corporation</div>
+      <div class="footer-copy">© 英禾美生醫股份有限公司 Hemoscien Corporation.</div>
+    </div>
+  </footer>
+
+  <!-- 依序載入模組腳本（相對路徑相容 GitHub Pages 子路徑） -->
+  <script defer src="./data/private-resources.js"></script>
+  <script defer src="./js/data-loader.js"></script>
+  <script defer src="./js/search.js"></script>
+  <script defer src="./js/filter.js"></script>
+  <script defer src="./js/auth.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
